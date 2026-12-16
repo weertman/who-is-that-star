@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://fhl-star-board.com; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Who is that star? · FHL Sea Star Lab</title>
+<link rel="icon" href="star.svg"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><span>FHL Sea Star Lab</span><div id="account" hidden><span id="person"></span><button id="leave">Sign out</button></div></header>
+<main>
+<section id="welcome">
+ <div class="plate"><img src="star.svg" alt="Illustrated many-armed sunflower sea star"><i>Pycnopodia helianthoides</i></div>
+ <div><p class="eyebrow">Sunflower sea stars · 2025 brood</p><h1>Who is that star?</h1>
+ <p>Meet 24 sunflower stars. Six still need names.</p>
+ <form id="login"><label>Your name<input id="username" required autocomplete="name" maxlength="60"></label><label>Team password<input type="password" required id="password" autocomplete="current-password"></label>
+ <button class="primary">Open gallery <span aria-hidden="true">→</span></button>
+ <div role="alert" id="error"></div><small>We record your name when you sign in and vote. Teammates see vote counts, not who voted.</small></form></div>
+</section>
+<section id="gallery" hidden>
+ <h1>Who is that star?</h1><p>Open a portrait to zoom in. Suggest a name or pick a teammate’s idea.</p>
+ <div class="line"><h2>Waiting for names</h2><span id="progress"></span></div>
+ <div class="grid" id="unknown"></div>
+ <div class="line"><h2>Named stars</h2><span id="namedCount"></span></div>
+ <div class="grid" id="named"></div>
+</section>
+</main>
+<dialog id="viewer" aria-labelledby="title">
+ <div class="top"><button id="prev" aria-label="Previous star">←</button><span id="position"></span><button id="next" aria-label="Next star">→</button><button id="close" aria-label="Close portrait">×</button></div>
+ <div class="inside">
+ <div class="frame"><div id="stage" tabindex="0" aria-label="Zoomable portrait. Use plus and minus to zoom, arrow keys to pan when zoomed."><img id="portrait" draggable="false" alt=""></div>
+ <div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div><span id="quality" role="status"></span></div>
+ <article><p class="eyebrow" id="subtitle"></p><h2 id="title"></h2>
+ <div id="voting"><p>One vote per star. You can change it anytime.</p>
+ <div id="options"></div>
+ <form id="ballot"><label>Suggest a name<input id="choice" required maxlength="40" autocomplete="off"></label><button class="primary">Save vote</button></form>
+ <p id="message" role="status"></p></div>
+ <p class="hint">Pinch or scroll to zoom. Drag to pan. Tap the percentage to reset.</p></article></div>
+</dialog>
+</body></html>
